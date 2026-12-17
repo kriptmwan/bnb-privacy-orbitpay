@@ -1,0 +1,14 @@
+node_modules/
+artifacts/
+cache-hardhat/
+cache/
+out/
+dist/
+frontend/dist/
+frontend/node_modules/
+.env
+.env.*
+*.key
+*.pem
+keystore*
+deployments/

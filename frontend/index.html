@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitPay Confidential Agent Payroll — BSC Testnet</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:880px;margin:2rem auto;padding:0 1rem;background:#0b0e14;color:#e6e6e6}
+.card{border:1px solid #2a2f3a;border-radius:12px;padding:1rem;margin:1rem 0;background:#12161f}
+input{width:100%;box-sizing:border-box;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #333;background:#0b0e14;color:#fff}
+button{padding:.6rem 1rem;border-radius:8px;border:0;background:#f0b90b;color:#111;font-weight:700;cursor:pointer;margin:.3rem .3rem .3rem 0}
+code{word-break:break-all;color:#9fd} #log{white-space:pre-wrap;font-family:monospace;font-size:.85rem}
+</style></head><body>
+<h1>OrbitPay Confidential Agent Payroll</h1>
+<p>AI agent pays allowlisted freelancers under <b>encrypted</b> cap/budget (Zama FHE, BSC testnet chain 97).
+Amounts never touch the chain in plaintext: the public sees a payment happened,
+the recipient decrypts only their own amount.</p>
+<div class="card">
+<button id="connect">Connect wallet (BSC testnet)</button>
+<div id="account">Not connected</div>
+<div>Payroll: <code>0xF32Cb24BB7295d741C6843cd0004363c1b2D9692</code></div>
+<div>Token (mock cUSDT): <code>0xDEd46b489BCD24D6BC6c23b294738BDFe80B30F2</code></div>
+<div id="state"></div>
+</div>
+<div class="card"><h2>Employer — encrypted policy</h2>
+<label>Cap per payment (units)<input id="cap" type="number" value="100"></label>
+<label>Total budget (units)<input id="budget" type="number" value="250"></label>
+<button id="setPolicy">Encrypt + set policy</button>
+<label>Allowlist recipient<input id="allowAddr" placeholder="0x…"></label>
+<button id="allow">Allowlist</button>
+<button id="decryptPolicy">Decrypt my cap/budget</button>
+</div>
+<div class="card"><h2>Agent — pay invoice</h2>
+<label>Recipient<input id="recipient" placeholder="0x…"></label>
+<label>Amount (units, encrypted client-side)<input id="amount" type="number" value="50"></label>
+<label>Invoice ID<input id="invoice" value="INV-2026-001"></label>
+<button id="pay">Encrypt + pay</button>
+</div>
+<div class="card"><h2>Decrypt view</h2>
+<label>Payment ID<input id="paymentId" type="number" value="0"></label>
+<button id="decryptPayment">Decrypt payment</button>
+<button id="decryptBalance">Decrypt my token balance</button>
+<div id="decrypted"></div>
+</div>
+<div class="card"><h2>Log</h2><div id="log"></div></div>
+<script type="module" src="/src/main.js"></script>
+</body></html>
