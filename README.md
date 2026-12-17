@@ -1,8 +1,8 @@
 # OrbitPay Confidential Agent Payroll
 
 BNB Chain Privacy Hackathon — Zama track (10,000 cUSDT, up to 5 winners).
-Deadline 15 Jan 2027 23:59 UTC. Status: real FHEVM wiring done locally,
-NOT registered/submitted/deployed.
+Deadline 15 Jan 2027 23:59 UTC. Status: registered on HackQuest,
+deployed on BSC testnet, NOT submitted yet.
 
 ## Idea
 An AI agent pays allowlisted freelancers under employer-set guardrails —
